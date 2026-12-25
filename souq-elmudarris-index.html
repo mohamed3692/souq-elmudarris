@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" id="themeColor" content="#ffffff" />
+<link rel="icon" href="data:," />
+<script>
+(function(){var d=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.setAttribute("data-theme",d?"dark":"light");})();
+</script>
+<title>سوق المدرس — مذكرات وقوالب وأدوات من مدرسين حقيقيين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --radius:18px;
+  --cover1:linear-gradient(140deg,#0d6e63,#083f4a); --cover2:linear-gradient(140deg,#14618f,#0b3350);
+  --cover3:linear-gradient(140deg,#8a4b12,#c77b1e); --cover4:linear-gradient(140deg,#5b3a8e,#33205c);
+}
+/* الوضع النهاري: خلفية الموقع كلها بيضاء */
+:root,:root[data-theme="light"]{
+  --bg:#ffffff; --surface:#f2f7f5; --surface2:#e2ede9; --ink:#0f2b2e; --muted:#47645f;
+  --teal:#0d6e63; --teal-dark:#084f47; --amber:#f2b33d; --amber-ink:#6b4700; --coral:#d94f24;
+  --line:#c9dcd5; --shadow:0 14px 34px rgba(8,60,54,.14); color-scheme:light;
+}
+/* الوضع الليلي: خلفية الموقع كلها سوداء */
+:root[data-theme="dark"]{
+  --bg:#000000; --surface:#101d1f; --surface2:#1a2e30; --ink:#f2f7f5; --muted:#aec6c1;
+  --teal:#2bb39e; --teal-dark:#7fd8c6; --amber:#f2b33d; --amber-ink:#f2b33d; --coral:#ff7a52;
+  --line:#2a4446; --shadow:0 14px 34px rgba(0,0,0,.6); color-scheme:dark;
+}
+html{background:var(--bg)}
+html,body,.nav,.card,.panel,.step,.fact,.hero-card,details,.drawer,.modal-card,.chip,.tier,.seat,
+.searchbar,.cart-btn,.theme-btn,.empty,.calc-box,.meta span,.field input,.field select,.field textarea,
+.check,.icon-btn,.cart-item,.preview-empty,.wa-note,.badge,.eyebrow,.filters select,footer,.toast{
+  transition:background-color .25s,color .25s,border-color .25s}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;font-size:17px;line-height:1.65;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.font-head{font-family:"Cairo",sans-serif;line-height:1.3}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--teal-dark)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:14px;min-height:60px}
+.brand{font-family:"Cairo";font-weight:900;font-size:1.15rem;display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)}
+.brand .mark{width:36px;height:36px;border-radius:10px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:1.15rem;flex:none}
+.nav-links{display:flex;gap:4px;margin-inline-start:auto}
+.nav-links a{text-decoration:none;color:var(--ink);font-weight:700;padding:9px 12px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center}
+.nav-links a:hover{background:var(--surface2)}
+.cart-btn{position:relative;border:1px solid var(--line);background:var(--surface);border-radius:12px;min-height:44px;padding:8px 14px;font-weight:800;display:inline-flex;gap:8px;align-items:center}
+.cart-count{background:var(--coral);color:#fff;border-radius:999px;min-width:24px;height:24px;display:inline-grid;place-items:center;font-size:.85rem;padding:0 6px}
+.theme-btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:50%;width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0}
+.theme-btn:hover{background:var(--surface2)}
+.theme-btn svg{width:22px;height:22px}
+.theme-btn .icon-sun{display:none}
+:root[data-theme="dark"] .theme-btn .icon-sun{display:block;color:var(--amber)}
+:root[data-theme="dark"] .theme-btn .icon-moon{display:none}
+@media(max-width:760px){ .nav-links a.hide-m{display:none} .brand span.txt{display:none} }
+
+/* hero */
+.hero{padding:34px 0 10px}
+.hero-card{background:var(--surface);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);overflow:hidden}
+.awning{height:18px;background:repeating-linear-gradient(90deg,var(--teal) 0 46px,var(--amber) 46px 92px)}
+.hero-in{display:grid;grid-template-columns:1.25fr .85fr;gap:28px;padding:34px 36px 36px}
+@media(max-width:860px){.hero-in{grid-template-columns:1fr;padding:26px 22px}}
+.eyebrow{display:inline-block;background:var(--surface2);color:var(--teal-dark);font-weight:800;border-radius:999px;padding:4px 14px;font-size:.92rem}
+.hero h1{font-size:clamp(2rem,5.4vw,3.3rem);font-weight:900;margin:14px 0 10px}
+.hero h1 .hl{color:var(--teal);box-shadow:inset 0 -.32em 0 color-mix(in srgb,var(--amber) 55%,transparent)}
+.hero p.lead{font-size:1.13rem;color:var(--muted);margin:0 0 22px;max-width:34em}
+.searchbar{display:flex;gap:8px;background:var(--bg);border:1.5px solid var(--line);border-radius:16px;padding:6px}
+.searchbar input{flex:1;border:0;background:transparent;padding:10px 12px;min-height:48px;min-width:0}
+.searchbar input:focus{outline:none}
+.btn{border:0;border-radius:14px;min-height:50px;padding:11px 22px;font-weight:800;font-family:"Cairo";display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover{background:var(--teal-dark)}
+:root[data-theme="dark"] .btn-primary{color:#06231f}
+.btn-amber{background:var(--amber);color:#3d2a00}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn-block{width:100%}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.hero-facts{display:grid;gap:12px;align-content:center}
+.fact{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.fact .num{font-family:"Cairo";font-weight:900;font-size:1.7rem;color:var(--teal);line-height:1.1;flex:none;min-width:64px}
+.fact b{display:block}
+.fact span{color:var(--muted);font-size:.95rem}
+
+/* sections */
+section{padding:44px 0 6px}
+.sec-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.sec-head h2{font-size:clamp(1.55rem,3.6vw,2.15rem);font-weight:900;margin:0}
+.sec-head p{color:var(--muted);margin:4px 0 0;max-width:44em}
+.sec-head .spacer{margin-inline-start:auto}
+
+/* filters */
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;min-height:44px;padding:8px 18px;font-weight:800}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{color:#06231f}
+.filters select{min-height:44px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:700}
+.result-note{color:var(--muted);font-weight:700}
+
+/* product grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s,background-color .25s,border-color .25s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.cover{height:150px;position:relative;color:#fff;padding:18px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.cover::after{content:"";position:absolute;inset-inline-end:-38px;top:-38px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.13)}
+.cover::before{content:"";position:absolute;inset-inline-end:52px;bottom:-64px;width:120px;height:120px;border-radius:50%;border:22px solid rgba(255,255,255,.12)}
+.cover .glyph{font-family:"Cairo";font-weight:900;font-size:3rem;line-height:1;opacity:.95}
+.cover .cover-tag{align-self:flex-start;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 12px;font-weight:800;font-size:.88rem;position:relative;z-index:1}
+.c-math{background:var(--cover1)} .c-sci{background:var(--cover2)} .c-tools{background:var(--cover3)} .c-fun{background:var(--cover4)}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px;flex:1}
+.seller{font-size:.92rem;color:var(--muted);font-weight:700;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.badge{background:color-mix(in srgb,var(--amber) 30%,var(--surface));color:var(--amber-ink);border-radius:999px;padding:1px 10px;font-size:.8rem;font-weight:800}
+:root[data-theme="dark"] .badge{color:var(--amber)}
+.card h3{margin:0;font-size:1.14rem;font-weight:800}
+.card .desc{color:var(--muted);font-size:.96rem;margin:0;flex:1}
+.meta{display:flex;gap:6px;flex-wrap:wrap;font-size:.86rem;color:var(--muted);font-weight:700}
+.meta span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 9px}
+.price-row{display:flex;align-items:center;gap:10px;margin-top:8px}
+.price{font-family:"Cairo";font-weight:900;font-size:1.45rem;color:var(--teal-dark)}
+.price small{font-size:.85rem;font-weight:700;color:var(--muted)}
+.price-row .btn{min-height:46px;padding:8px 18px;margin-inline-start:auto}
+.details-link{background:none;border:0;color:var(--teal-dark);font-weight:800;padding:8px 4px;min-height:40px;text-decoration:underline;text-underline-offset:3px}
+.empty{grid-column:1/-1;text-align:center;padding:44px 20px;background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius);color:var(--muted)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.step .n{width:42px;height:42px;border-radius:13px;background:var(--teal);color:#fff;font-family:"Cairo";font-weight:900;display:grid;place-items:center;font-size:1.2rem;margin-bottom:12px}
+:root[data-theme="dark"] .step .n{color:#06231f}
+:root[data-theme="dark"] .brand .mark{color:#06231f}
+:root[data-theme="dark"] .cart-count{color:#2a0e04}
+.step h3{margin:0 0 6px;font-size:1.12rem}
+.step p{margin:0;color:var(--muted)}
+
+/* tiers + calculator */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media(max-width:880px){.two{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px}
+.panel h3{margin:0 0 6px;font-size:1.35rem;font-weight:900}
+.panel .sub{color:var(--muted);margin:0 0 18px}
+.tier{display:flex;gap:14px;align-items:center;border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;width:100%;background:var(--bg);text-align:right;min-height:56px}
+.tier[aria-pressed="true"]{border-color:var(--teal);box-shadow:0 0 0 2px color-mix(in srgb,var(--teal) 35%,transparent)}
+.tier .pct{font-family:"Cairo";font-weight:900;font-size:1.9rem;color:var(--teal);min-width:74px;line-height:1}
+.tier b{display:block}
+.tier span{color:var(--muted);font-size:.94rem}
+label.f{display:block;font-weight:800;margin:16px 0 6px}
+input[type="range"]{width:100%;min-height:40px;accent-color:var(--teal)}
+.range-val{font-family:"Cairo";font-weight:900;color:var(--teal-dark)}
+.calc-out{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+@media(max-width:520px){.calc-out{grid-template-columns:1fr}}
+.calc-box{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.calc-box .v{font-family:"Cairo";font-weight:900;font-size:1.35rem}
+.calc-box .k{color:var(--muted);font-size:.9rem;font-weight:700}
+.calc-box.hl{background:color-mix(in srgb,var(--teal) 14%,var(--surface));border-color:var(--teal)}
+.note{font-size:.92rem;color:var(--muted);margin-top:14px}
+
+/* seats */
+.seats{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:6px}
+.seat{border:1.5px dashed var(--teal);background:var(--surface);border-radius:14px;min-height:76px;padding:10px 6px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.seat .sn{font-family:"Cairo";font-weight:900;font-size:1.25rem;color:var(--teal-dark)}
+.seat small{color:var(--muted);font-weight:700}
+.seat[aria-pressed="true"]{background:var(--amber);border-style:solid;border-color:var(--amber)}
+.seat[aria-pressed="true"] .sn,.seat[aria-pressed="true"] small{color:#3d2a00}
+
+/* form */
+form .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:620px){form .row2{grid-template-columns:1fr}}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:11px 14px;min-height:50px}
+.field textarea{min-height:88px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin:18px 0;cursor:pointer;font-weight:700}
+.check input{width:24px;height:24px;flex:none;accent-color:var(--teal);margin-top:2px}
+.err{color:var(--coral);font-weight:800;min-height:1.4em;margin:8px 0 0}
+.preview-empty{border:1.5px dashed var(--line);border-radius:var(--radius);padding:34px 20px;text-align:center;color:var(--muted)}
+.wa-note{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--teal) 12%,var(--surface));border:1px solid var(--teal);border-radius:14px;padding:14px 16px;margin-top:16px;font-weight:700}
+
+/* faq */
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:800;font-family:"Cairo";padding:16px 20px;min-height:52px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:left;font-size:1.3rem;color:var(--teal)}
+details[open ] summary::after{content:"−"}
+details p{margin:0;padding:0 20px 18px;color:var(--muted)}
+
+footer{margin-top:56px;border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted)}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+
+/* drawer + modal */
+.scrim{position:fixed;inset:0;background:rgba(4,25,24,.55);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;inset-inline-end:0;top:0;height:100dvh;width:min(430px,94vw);background:var(--surface);z-index:61;transform:translateX(-110%);transition:transform .25s,background-color .25s;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.drawer.open{transform:translateX(0)!important}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}
+.drawer-head h3{margin:0;font-size:1.3rem;font-weight:900}
+.icon-btn{border:1px solid var(--line);background:var(--bg);width:44px;height:44px;border-radius:12px;font-size:1.15rem;font-weight:900}
+.drawer-body{flex:1;overflow:auto;padding:18px 20px}
+.drawer-foot{border-top:1px solid var(--line);padding:18px 20px;padding-bottom:max(18px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.cart-item{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.cart-item .grow{flex:1}
+.cart-item b{display:block}
+.cart-item .rm{background:none;border:0;color:var(--coral);font-weight:800;min-height:40px;padding:6px}
+.total-row{display:flex;justify-content:space-between;font-family:"Cairo";font-weight:900;font-size:1.25rem;margin-bottom:14px}
+.modal{position:fixed;inset:0;z-index:62;display:none;place-items:center;padding:18px}
+.modal.open{display:grid}
+.modal-card{background:var(--surface);border-radius:22px;max-width:560px;width:100%;max-height:88dvh;overflow:auto;box-shadow:var(--shadow)}
+.modal-card .cover{height:170px;border-radius:22px 22px 0 0}
+.modal-body{padding:24px}
+.modal-body ul{margin:10px 0;padding-inline-start:22px;color:var(--muted)}
+.toast{position:fixed;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));inset-inline-start:50%;transform:translate(50%,20px);background:var(--ink);color:var(--bg);border-radius:14px;padding:13px 22px;font-weight:800;z-index:70;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(50%,0)}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="التنقل">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true">س</span><span class="txt">سوق المدرس</span></a>
+    <div class="nav-links">
+      <a href="#shop">المنتجات</a>
+      <a href="#sell" class="hide-m">بيع معانا</a>
+      <a href="#commission" class="hide-m">النسبة</a>
+      <a href="#faq" class="hide-m">الأسئلة</a>
+    </div>
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="تفعيل الوضع الليلي" aria-pressed="false" title="الوضع الليلي / النهاري">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    </button>
+    <button class="cart-btn" id="openCart" aria-label="فتح سلة الشراء">السلة <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</nav>
+
+<header class="hero wrap" id="top">
+  <div class="hero-card">
+    <div class="awning" aria-hidden="true"></div>
+    <div class="hero-in">
+      <div>
+        <span class="eyebrow">منصة المدرس الصغير — دلوقتي في مرحلة التأسيس</span>
+        <h1>مذكرات وقوالب وأدوات المدرسين، <span class="hl">في سوق واحد</span></h1>
+        <p class="lead">ولي الأمر يلاقي كل المواد في مكان واحد بسعر واضح وتسليم فوري، والمدرس يعرض شغله قدام جمهور جاهز من غير ما يطارد المشتري ولا يبني متجر لوحده. كل منتج بيتراجع قبل النشر: منهج السنة الحالية ومحتوى أصلي.</p>
+        <form class="searchbar" id="heroSearch" role="search">
+          <input id="heroSearchInput" type="search" placeholder="دوّر على مذكرة، قالب، أو أداة…" aria-label="البحث في المنتجات">
+          <button class="btn btn-primary" type="submit">دوّر</button>
+        </form>
+        <div class="hero-cta">
+          <a class="btn btn-amber" href="#sell">أنا مدرس وعايز أبيع</a>
+          <a class="btn btn-ghost" href="#shop">تصفح المنتجات</a>
+        </div>
+      </div>
+      <div class="hero-facts">
+        <div class="fact"><div class="num">20</div><div><b>أول 20 مدرس بنسبة 0% على طول</b><span>بنعرض منتجاتهم من غير أي نسبة دايمًا، وبنساعدهم في أول منتج بنفسنا.</span></div></div>
+        <div class="fact"><div class="num">5%</div><div><b>نسبة البائع المؤسس على طول</b><span>البائعون من 21 إلى 100 نسبتهم 5% ثابتة دايمًا، ومن البائع 101 النسبة العامة 10%.</span></div></div>
+        <div class="fact"><div class="num">✓</div><div><b>مراجعة قبل النشر</b><span>منهج حالي ومحتوى أصلي واسم المدرس ومسؤوليته واضحة على كل منتج.</span></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="wrap" id="shop">
+  <div class="sec-head">
+    <div>
+      <h2>المنتجات المتاحة دلوقتي</h2>
+      <p>بنبدأ بمنتجات إدارة المنصة عشان السوق يبقى شغال من أول يوم، ومنتجات المدرسين المؤسسين هتظهر هنا بعد مراجعتها. الشراء واتساب والدفع فودافون كاش أو إنستاباي، والملف بيوصلك بعد تأكيد الدفع.</p>
+    </div>
+  </div>
+  <div class="filters" role="group" aria-label="تصفية المنتجات">
+    <button class="chip" data-cat="all" aria-pressed="true">الكل</button>
+    <button class="chip" data-cat="math" aria-pressed="false">رياضيات</button>
+    <button class="chip" data-cat="science" aria-pressed="false">علوم</button>
+    <button class="chip" data-cat="tools" aria-pressed="false">قوالب وأدوات</button>
+    <button class="chip" data-cat="fun" aria-pressed="false">تلوين وأنشطة</button>
+    <select id="gradeSel" aria-label="الصف الدراسي">
+      <option value="all">كل الصفوف</option>
+      <option value="primary">ابتدائي</option>
+      <option value="g6">الصف السادس</option>
+      <option value="teacher">للمدرس نفسه</option>
+      <option value="kids">أطفال</option>
+    </select>
+    <select id="sortSel" aria-label="ترتيب المنتجات">
+      <option value="featured">الترتيب المقترح</option>
+      <option value="low">السعر: من الأقل</option>
+      <option value="high">السعر: من الأعلى</option>
+    </select>
+    <span class="result-note" id="resultNote" aria-live="polite"></span>
+  </div>
+  <div class="grid" id="productGrid"></div>
+</section>
+
+<section class="wrap" id="how-buy">
+  <div class="sec-head"><div><h2>الشراء بيتم إزاي؟</h2><p>من غير حسابات ولا تعقيد، في 3 خطوات.</p></div></div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>اختار وحط في السلة</h3><p>تصفح المنتجات، شوف التفاصيل والسعر واضح قدامك، وحط اللي يعجبك في السلة.</p></div>
+    <div class="step"><div class="n">2</div><h3>ابعت الطلب واتساب</h3><p>زرار واحد بيجهز رسالة طلبك كاملة. المنصة بترد عليك بتفاصيل الدفع فودافون كاش أو إنستاباي.</p></div>
+    <div class="step"><div class="n">3</div><h3>استلم ملفك فورًا</h3><p>بعد تأكيد الدفع الملف بيوصلك على واتساب على طول، والمنصة ضامنة التسليم.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="sell">
+  <div class="sec-head">
+    <div>
+      <h2>بيع شغلك هنا يا أستاذ</h2>
+      <p>ليه تبيع عندنا بدل ما تبيع لوحدك على واتساب؟ 3 حاجات صعب تعملها لوحدك: جمهور أولياء أمور جاهز، صفحة منتج شيكة برابط تشاركه عند جمهورك، وتحصيل وتسليم مضمونين من غير مطاردة. المنصة بتستلم الفلوس وتبعت لك حصتك، فنسبتها مضمونة وانت مطمن.</p>
+    </div>
+  </div>
+  <div class="steps" style="margin-bottom:18px">
+    <div class="step"><div class="n">1</div><h3>ابعت منتجك للمراجعة</h3><p>املأ النموذج تحت، والطلب بيوصلك جاهز على واتساب إدارة المنصة.</p></div>
+    <div class="step"><div class="n">2</div><h3>بنراجع وننشر</h3><p>نتأكد إنه منهج السنة الحالية ومحتوى أصلي من شغلك، وبعدين يتنشر باسمك.</p></div>
+    <div class="step"><div class="n">3</div><h3>شارك رابطك</h3><p>كل مدرس له رابط خاص بيه يشاركه عند جمهوره، فالمنصة بتكبر بجمهور كل مدرس.</p></div>
+    <div class="step"><div class="n">4</div><h3>استلم حصتك</h3><p>المنصة بتحصّل من المشتري وتبعت لك حصتك بعد خصم النسبة المتفق عليها.</p></div>
+  </div>
+
+  <div class="panel" style="margin-bottom:18px">
+    <h3>مقاعد البائعين المؤسسين العشرين</h3>
+    <p class="sub">أول 20 مدرس يعرضوا بنسبة 0% على طول، وبنساعدهم بنفسنا في تجهيز أول منتج. اختار مقعدك وهيتعبّى في نموذج الانضمام تحت. اللي ييجي بدري يكسب.</p>
+    <div class="seats" id="seats"></div>
+  </div>
+</section>
+
+<section class="wrap" id="commission">
+  <div class="sec-head"><div><h2>النسبة واضحة من أول يوم</h2><p>مفيش رسوم خفية ولا اشتراك شهري على البائع. المنصة بتكسب بس لما انت تكسب.</p></div></div>
+  <div class="two">
+    <div class="panel">
+      <h3>شرائح النسبة</h3>
+      <p class="sub">دوس على شريحة عشان تجربها في الحاسبة.</p>
+      <button class="tier" data-rate="0" aria-pressed="true"><span class="pct">0%</span><span><b>أول 20 مدرس</b><span>نسبة 0% دايمًا، ومساعدة بنفسنا في تجهيز أول منتج.</span></span></button>
+      <button class="tier" data-rate="5" aria-pressed="false"><span class="pct">5%</span><span><b>البائعون من 21 إلى 100</b><span>نسبة 5% ثابتة على طول، وشهادة «بائع مؤسس» على صفحة منتجاتك.</span></span></button>
+      <button class="tier" data-rate="10" aria-pressed="false"><span class="pct">10%</span><span><b>النسبة العامة من البائع 101</b><span>نفس نسبة المنصات العالمية للمنتجات الرقمية.</span></span></button>
+      <p class="note">مثال حسابي مش وعد: لو 100 مدرس كل واحد باع بـ1,000 جنيه في الشهر، المبيعات 100,000 جنيه ونسبة المنصة عند 10% تبقى 10,000 جنيه — وكل مدرس ياخد 900 جنيه من غير ما يبني متجر ولا يطارد مشتري.</p>
+    </div>
+    <div class="panel">
+      <h3>حاسبة حصتك</h3>
+      <p class="sub">حرّك الأرقام وشوف هتاخد كام بالظبط.</p>
+      <label class="f" for="priceRange">سعر منتجك: <span class="range-val" id="priceVal">50 جنيه</span></label>
+      <input type="range" id="priceRange" min="20" max="500" step="10" value="50">
+      <label class="f" for="salesRange">مبيعات متوقعة في الشهر: <span class="range-val" id="salesVal">40 عملية</span></label>
+      <input type="range" id="salesRange" min="1" max="300" step="1" value="40">
+      <div class="calc-out">
+        <div class="calc-box"><div class="v" id="calcGross">2,000</div><div class="k">إجمالي المبيعات (جنيه)</div></div>
+        <div class="calc-box"><div class="v" id="calcFee">0</div><div class="k">نسبة المنصة (جنيه)</div></div>
+        <div class="calc-box hl"><div class="v" id="calcNet">2,000</div><div class="k">حصتك انت (جنيه)</div></div>
+      </div>
+      <p class="note" id="calcNote">انت في شريحة أول 20 مدرس: نسبتك 0% على طول، كل جنيه بيع بيوصلك كامل.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="join">
+  <div class="sec-head"><div><h2>انضم كبائع مؤسس</h2><p>املأ بياناتك وأول منتج عايز تعرضه، وهنجهز لك معاينة لصفحة منتجك ورسالة جاهزة تبعتها لإدارة المنصة على واتساب للمراجعة.</p></div></div>
+  <div class="two">
+    <div class="panel">
+      <form id="joinForm" novalidate>
+        <div class="row2">
+          <div class="field"><label class="f" for="jName">اسمك كمدرس *</label><input id="jName" placeholder="مثال: أ. أحمد سامي" autocomplete="name"></div>
+          <div class="field"><label class="f" for="jPhone">رقم واتسابك *</label><input id="jPhone" inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label class="f" for="jSubject">المادة *</label>
+            <select id="jSubject"><option value="">اختر المادة</option><option>رياضيات</option><option>علوم</option><option>لغة عربية</option><option>لغة إنجليزية</option><option>دراسات اجتماعية</option><option>قوالب وأدوات للمدرس</option><option>أنشطة وتلوين</option><option>أخرى</option></select></div>
+          <div class="field"><label class="f" for="jGrade">المرحلة / الصف *</label>
+            <select id="jGrade"><option value="">اختر المرحلة</option><option>ابتدائي</option><option>إعدادي</option><option>ثانوي</option><option>للمدرس نفسه</option><option>أطفال</option></select></div>
+        </div>
+        <div class="field"><label class="f" for="jTitle">عنوان أول منتج *</label><input id="jTitle" placeholder="مثال: مذكرة مراجعة رياضيات الصف الرابع — ترم أول"></div>
+        <div class="row2">
+          <div class="field"><label class="f" for="jPrice">السعر اللي تقترحه (جنيه) *</label><input id="jPrice" type="number" min="10" step="5" placeholder="50"></div>
+          <div class="field"><label class="f" for="jSeat">المقعد المؤسس</label><input id="jSeat" readonly placeholder="اختار مقعد من فوق (اختياري)"></div>
+        </div>
+        <div class="field"><label class="f" for="jDesc">وصف سريع للمنتج</label><textarea id="jDesc" placeholder="المنتج فيه إيه؟ عدد الصفحات، نوع الأسئلة، صيغة الملف…"></textarea></div>
+        <label class="check"><input type="checkbox" id="jAgree"><span>أؤكد إن المنتج من شغلي الأصلي ومطابق لمنهج السنة الحالية، وموافق إنه يتراجع قبل النشر وإن اسمي ومسؤوليتي عن المحتوى يظهروا على صفحة المنتج.</span></label>
+        <p class="err" id="joinErr" role="alert"></p>
+        <button class="btn btn-primary btn-block" type="submit">جهّز معاينة منتجي ورسالة الانضمام</button>
+      </form>
+    </div>
+    <div>
+      <div id="previewBox" class="preview-empty">
+        <p style="font-family:Cairo;font-weight:900;font-size:1.2rem;color:var(--ink);margin:0 0 6px">معاينة صفحة منتجك هتظهر هنا</p>
+        <p style="margin:0">املأ النموذج ودوس «جهّز» عشان تشوف منتجك هيبان إزاي لولي الأمر قبل ما تبعته للمراجعة.</p>
+      </div>
+      <div id="joinActions" hidden>
+        <div class="wa-note"><span aria-hidden="true">✓</span><span>المعاينة جاهزة. ابعت طلبك لإدارة المنصة على واتساب، وهنرد عليك بنتيجة المراجعة وخطوة النشر اللي بعدها.</span></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <a class="btn btn-primary" id="joinWa" href="#" target="_blank" rel="noopener">ابعت طلب الانضمام واتساب</a>
+          <button class="btn btn-ghost" id="copyJoin" type="button">انسخ نص الطلب</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="rules">
+  <div class="sec-head"><div><h2>قواعد السوق اللي بتحمي الكل</h2><p>الخطر الحقيقي في أي منصة تعليمية إن منتج منسوخ أو منهج قديم يوصل لولي الأمر. عشان كده القواعد دي ثابتة من أول يوم.</p></div></div>
+  <div class="steps">
+    <div class="step"><div class="n">✓</div><h3>محتوى أصلي فقط</h3><p>كل منتج من شغل المدرس نفسه. المنسوخ من كتب أو مذكرات غيرك بيترفض، ولو اتنشر بالغلط بيتحذف فورًا.</p></div>
+    <div class="step"><div class="n">✓</div><h3>منهج السنة الحالية</h3><p>المراجعة بتتأكد من مطابقة المنهج الحالي قبل النشر، ومذكرات السنين اللي فاتت ما بتتعرضش على إنها جديدة.</p></div>
+    <div class="step"><div class="n">✓</div><h3>مسؤولية واضحة</h3><p>اسم المدرس ظاهر على كل منتج وهو المسؤول عن محتواه، والمنصة مسؤولة عن التحصيل والتسليم.</p></div>
+    <div class="step"><div class="n">✓</div><h3>ضمان التسليم</h3><p>لو دفعت والملف ما وصلكش، المنصة بتبعته بنفسها أو بترجع لك فلوسك. مفيش دفع بيضيع.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="faq">
+  <div class="sec-head"><div><h2>أسئلة بتتسأل كتير</h2></div></div>
+  <details><summary>أنا مدرس، هبيع عندكم ليه بدل ما أبيع بنفسي على واتساب؟</summary><p>لأنك هنا بتاخد 3 حاجات جاهزة: جمهور أولياء أمور بييجي من قناة وموقع إدارة المنصة، صفحة منتج برابط تشاركه عند جمهورك، وتحصيل وتسليم من غير ما تطارد كل مشتري. وكل مدرس بيبيع هنا بيجيب جمهوره معاه، فالسوق بيكبر للكل.</p></details>
+  <details><summary>النسبة بتتخصم إزاي وبستلم حصتي إمتى؟</summary><p>المنصة هي اللي بتستلم الفلوس من المشتري، وتبعت لك حصتك بعد خصم النسبة المتفق عليها حسب شريحتك (0% لأول 20 على طول، و5% للبائعين من 21 إلى 100، و10% من البائع 101). كده النسبة مضمونة والمشتري مطمن إن المنصة ضامنة التسليم.</p></details>
+  <details><summary>أنا ولي أمر، أدفع إزاي والملف بيوصلي إمتى؟</summary><p>حط المنتج في السلة وابعت الطلب واتساب. هنرد عليك بتفاصيل الدفع فودافون كاش أو إنستاباي، وأول ما الدفع يتأكد الملف بيوصلك على واتساب فورًا.</p></details>
+  <details><summary>منتجي هيتراجع في قد إيه؟</summary><p>بنراجع كل منتج قبل النشر للتأكد من إنه أصلي ومطابق لمنهج السنة الحالية. ابعت طلبك من نموذج الانضمام وهنرد عليك على واتساب بنتيجة المراجعة والخطوة اللي بعدها.</p></details>
+  <details><summary>هل في اشتراك شهري على البائع؟</summary><p>لا. مفيش اشتراك ولا رسوم نشر. المنصة بتاخد نسبتها من البيع بس، فلو ما بعتش ما دفعتش حاجة.</p></details>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b style="color:var(--ink);font-family:Cairo">سوق المدرس</b> — منصة المدرس الصغير لبيع المذكرات والقوالب والأدوات التعليمية.</div>
+    <a class="btn btn-ghost" href="https://wa.me/201284868100?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%B3%D9%88%D9%82%20%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3" target="_blank" rel="noopener">كلّمنا واتساب</a>
+  </div>
+</footer>
+
+<!-- cart drawer -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="cartDrawer" aria-label="سلة الشراء" aria-hidden="true">
+  <div class="drawer-head"><h3>سلة الشراء</h3><button class="icon-btn" id="closeCart" aria-label="إغلاق السلة">×</button></div>
+  <div class="drawer-body">
+    <div id="cartItems"></div>
+    <div class="field"><label class="f" for="buyerName">اسمك (اختياري)</label><input id="buyerName" placeholder="اسم ولي الأمر أو الطالب" autocomplete="name"></div>
+    <p class="note">الدفع فودافون كاش أو إنستاباي — التفاصيل بتوصلك في ردنا على واتساب بعد ما تبعت الطلب، والملفات بتتسلم فور تأكيد الدفع.</p>
+  </div>
+  <div class="drawer-foot">
+    <div class="total-row"><span>الإجمالي</span><span id="cartTotal">0 جنيه</span></div>
+    <button class="btn btn-primary btn-block" id="checkoutBtn">ابعت الطلب واتساب</button>
+  </div>
+</aside>
+
+<!-- product modal -->
+<div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card" id="modalCard"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var WA = "201284868100";
+/* الوضع الليلي / النهاري */
+(function(){
+  var btn = document.getElementById("themeToggle");
+  var manual = false;
+  function sync(){
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    btn.setAttribute("aria-pressed", dark ? "true" : "false");
+    btn.setAttribute("aria-label", dark ? "تفعيل الوضع النهاري" : "تفعيل الوضع الليلي");
+    var meta = document.getElementById("themeColor");
+    if(meta) meta.setAttribute("content", dark ? "#000000" : "#ffffff");
+  }
+  btn.addEventListener("click", function(){
+    manual = true;
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+    sync();
+  });
+  if(window.matchMedia){
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    var onChange = function(e){ if(!manual){ document.documentElement.setAttribute("data-theme", e.matches ? "dark" : "light"); sync(); } };
+    if(mq.addEventListener) mq.addEventListener("change", onChange);
+  }
+  sync();
+})();
+var products = [
+ {id:1,cat:"math",grade:"g6",glyph:"÷",cover:"c-math",tag:"رياضيات · الصف السادس",
+  title:"مذكرة مراجعة رياضيات — الصف السادس، ترم أول",
+  desc:"ملخص مركز لمنهج الترم الأول في 10 صفحات A4، جاهز للطباعة أو المذاكرة من الموبايل قبل الامتحان.",
+  price:30, format:"PDF", extra:"10 صفحات A4",
+  points:["ملخص كل دروس الترم الأول في صورة مركزة","منهج 2026/2027 الحالي","جاهز للطباعة A4 أو القراءة على الموبايل"]},
+ {id:2,cat:"math",grade:"primary",glyph:"×",cover:"c-math",tag:"رياضيات · ابتدائي",
+  title:"مذكرة مراجعة رياضيات ابتدائي — PDF",
+  desc:"مراجعة شاملة بأسئلة على نمط الامتحان وإجاباتها، لليلة الامتحان وأيام المراجعة الأخيرة.",
+  price:30, format:"PDF", extra:"أسئلة + إجابات",
+  points:["أسئلة على نمط امتحان المدرسة","إجابات نموذجية لكل سؤال","منهج السنة الحالية"]},
+ {id:3,cat:"science",grade:"primary",glyph:"⚗",cover:"c-sci",tag:"علوم · ابتدائي",
+  title:"مذكرة مراجعة علوم ابتدائي — PDF",
+  desc:"تلخيص دروس العلوم في خرائط ونقاط سريعة مع أهم أسئلة الامتحان المتوقعة وإجاباتها.",
+  price:30, format:"PDF", extra:"تلخيص + أسئلة",
+  points:["تلخيص سريع لكل درس","أهم الأسئلة المتوقعة بإجاباتها","منهج السنة الحالية"]},
+ {id:4,cat:"tools",grade:"teacher",glyph:"▦",cover:"c-tools",tag:"قوالب · للمدرس",
+  title:"قوالب المدرس الجاهزة",
+  desc:"حزمة قوالب جاهزة لشغل المدرس اليومي: أوراق عمل، سجلات متابعة، وخطط دروس — تدفع مرة واحدة وتحديث مجاني كل ترم.",
+  price:299, format:"ملفات قابلة للتعديل", extra:"دفع مرة واحدة",
+  points:["قوالب أوراق عمل وسجلات وخطط دروس","تحديث مجاني كل ترم","عدّلها باسمك وشعارك في دقائق"]},
+ {id:5,cat:"tools",grade:"teacher",glyph:"؟",cover:"c-tools",tag:"أدوات · للمدرس",
+  title:"بنك أسئلة رياضيات ابتدائي",
+  desc:"أسئلة مصنفة بالدرس والمستوى، اختار واطبع امتحانك أو ورقة عملك في دقائق بدل ما تكتب من الصفر.",
+  price:99, format:"ملفات قابلة للتعديل", extra:"مصنف بالدرس",
+  points:["تصنيف بالدرس ومستوى الصعوبة","مناسب للامتحانات وأوراق العمل","منهج السنة الحالية"]},
+ {id:6,cat:"tools",grade:"teacher",glyph:"%",cover:"c-tools",tag:"أدوات · للمدرس",
+  title:"حاسبة متوسطات سجل الدرجات",
+  desc:"حوّل درجات فصلك لمتوسطات وتقارير جاهزة في ثواني، بدل ساعات الحساب اليدوي كل ترم.",
+  price:149, format:"أداة جاهزة", extra:"مرة واحدة",
+  points:["متوسطات الفصل والطالب تلقائيًا","تقارير جاهزة للطباعة","بيشتغل من الموبايل أو الكمبيوتر"]},
+ {id:7,cat:"math",grade:"primary",glyph:"√",cover:"c-math",tag:"رياضيات · ابتدائي",
+  title:"امتحان تشخيصي رياضيات + تقرير مستوى",
+  desc:"امتحان قصير يكشف نقاط ضعف ابنك بالظبط، مع تقرير بيقولك تركز على إيه قبل الامتحان.",
+  price:49, format:"PDF", extra:"امتحان + تقرير",
+  points:["يكشف نقاط الضعف بالدرس","تقرير مستوى واضح لولي الأمر","خطة تركيز قبل الامتحان"]},
+ {id:8,cat:"fun",grade:"kids",glyph:"✿",cover:"c-fun",tag:"تلوين · أطفال",
+  title:"كتاب تلوين حيوانات — قابل للطباعة",
+  desc:"صفحات تلوين أصلية مرسومة للأطفال، اطبعها في البيت وخلّي ابنك يلون بعيد عن الشاشة.",
+  price:79, format:"PDF للطباعة", extra:"رسوم أصلية",
+  points:["رسوم أصلية مناسبة للأطفال","اطبع أي صفحة أي عدد مرات في البيت","مناسب لوقت بعيد عن الشاشات"]}
+];
+var cart = [];
+var activeCat = "all";
+var selectedSeat = null;
+var joinMessage = "";
+
+function money(n){ return n.toLocaleString("en-US") + " جنيه"; }
+function $(id){ return document.getElementById(id); }
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(function(){t.classList.remove("show")},2600); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]}); }
+
+function renderProducts(){
+  var q = $("heroSearchInput").value.trim();
+  var grade = $("gradeSel").value;
+  var sort = $("sortSel").value;
+  var list = products.filter(function(p){
+    if(activeCat!=="all" && p.cat!==activeCat) return false;
+    if(grade!=="all" && p.grade!==grade && !(grade==="primary" && p.grade==="g6")) return false;
+    if(q && (p.title+" "+p.desc+" "+p.tag).indexOf(q)===-1) return false;
+    return true;
+  });
+  if(sort==="low") list.sort(function(a,b){return a.price-b.price});
+  if(sort==="high") list.sort(function(a,b){return b.price-a.price});
+  $("resultNote").textContent = list.length ? ("ظاهر " + list.length + " منتج") : "";
+  var grid = $("productGrid");
+  if(!list.length){
+    grid.innerHTML = '<div class="empty"><b style="color:var(--ink)">مفيش منتجات مطابقة لبحثك</b><br>جرّب كلمة تانية أو شيل الفلاتر. ومنتجات المدرسين المؤسسين هتتضاف هنا أول ما تتراجع.</div>';
+    return;
+  }
+  grid.innerHTML = list.map(function(p){
+    var inCart = cart.indexOf(p.id)>-1;
+    return '<article class="card">'
+      + '<div class="cover '+p.cover+'"><span class="cover-tag">'+esc(p.tag)+'</span><span class="glyph" aria-hidden="true">'+p.glyph+'</span></div>'
+      + '<div class="card-body">'
+      + '<div class="seller">مستر محمد السيد — رياضيات وعلوم ابتدائي <span class="badge">إدارة المنصة</span></div>'
+      + '<h3>'+esc(p.title)+'</h3><p class="desc">'+esc(p.desc)+'</p>'
+      + '<div class="meta"><span>'+esc(p.format)+'</span><span>'+esc(p.extra)+'</span><span>تسليم فوري واتساب</span></div>'
+      + '<div class="price-row"><div class="price">'+p.price+' <small>جنيه</small></div>'
+      + '<button class="details-link" data-details="'+p.id+'">التفاصيل</button>'
+      + '<button class="btn '+(inCart?"btn-ghost":"btn-primary")+'" data-add="'+p.id+'">'+(inCart?"في السلة ✓":"ضيف للسلة")+'</button>'
+      + '</div></div></article>';
+  }).join("");
+}
+
+function renderCart(){
+  $("cartCount").textContent = cart.length;
+  var box = $("cartItems");
+  if(!cart.length){
+    box.innerHTML = '<div class="preview-empty">سلتك فاضية لسه.<br>تصفح المنتجات وضيف اللي يعجبك.</div>';
+  } else {
+    box.innerHTML = cart.map(function(id){
+      var p = products.filter(function(x){return x.id===id})[0];
+      return '<div class="cart-item"><div class="grow"><b>'+esc(p.title)+'</b><span style="color:var(--muted)">'+esc(p.format)+' · تسليم واتساب</span></div>'
+        + '<div style="text-align:left"><b style="font-family:Cairo">'+money(p.price)+'</b>'
+        + '<button class="rm" data-remove="'+p.id+'">شيل</button></div></div>';
+    }).join("");
+  }
+  var total = cart.reduce(function(s,id){ return s + products.filter(function(x){return x.id===id})[0].price; },0);
+  $("cartTotal").textContent = money(total);
+  $("checkoutBtn").disabled = !cart.length;
+  $("checkoutBtn").style.opacity = cart.length ? "1" : ".5";
+}
+
+function openCart(){ $("cartDrawer").classList.add("open"); $("scrim").classList.add("open"); $("cartDrawer").setAttribute("aria-hidden","false"); }
+function closeCart(){ $("cartDrawer").classList.remove("open"); $("scrim").classList.remove("open"); $("cartDrawer").setAttribute("aria-hidden","true"); }
+
+function openDetails(id){
+  var p = products.filter(function(x){return x.id===id})[0];
+  var inCart = cart.indexOf(p.id)>-1;
+  $("modalCard").innerHTML =
+      '<div class="cover '+p.cover+'"><span class="cover-tag">'+esc(p.tag)+'</span><span class="glyph" aria-hidden="true">'+p.glyph+'</span></div>'
+    + '<div class="modal-body">'
+    + '<div class="seller">مستر محمد السيد — رياضيات وعلوم ابتدائي <span class="badge">إدارة المنصة</span></div>'
+    + '<h3 id="modalTitle" style="font-size:1.4rem;font-weight:900;margin:8px 0">'+esc(p.title)+'</h3>'
+    + '<p style="color:var(--muted);margin:0">'+esc(p.desc)+'</p>'
+    + '<ul>'+p.points.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul>'
+    + '<div class="meta"><span>'+esc(p.format)+'</span><span>'+esc(p.extra)+'</span><span>دفع فودافون كاش / إنستاباي</span></div>'
+    + '<div class="price-row" style="margin-top:18px"><div class="price">'+p.price+' <small>جنيه</small></div>'
+    + '<button class="btn btn-ghost" id="modalClose">إغلاق</button>'
+    + '<button class="btn btn-primary" data-add="'+p.id+'">'+(inCart?"في السلة ✓":"ضيف للسلة")+'</button></div>'
+    + '<p class="note">المنصة ضامنة التسليم: لو دفعت والملف ما وصلكش، بنبعته بنفسنا أو بنرجع لك فلوسك.</p>'
+    + '</div>';
+  $("productModal").classList.add("open");
+  $("modalClose").addEventListener("click", closeModal);
+}
+function closeModal(){ $("productModal").classList.remove("open"); }
+
+document.addEventListener("click", function(e){
+  var add = e.target.closest("[data-add]");
+  if(add){
+    var id = +add.getAttribute("data-add");
+    if(cart.indexOf(id)===-1){ cart.push(id); toast("اتضاف للسلة ✓"); }
+    else { openCart(); }
+    renderProducts(); renderCart(); closeModal();
+    return;
+  }
+  var det = e.target.closest("[data-details]");
+  if(det){ openDetails(+det.getAttribute("data-details")); return; }
+  var rm = e.target.closest("[data-remove]");
+  if(rm){ cart = cart.filter(function(x){return x!==+rm.getAttribute("data-remove")}); renderProducts(); renderCart(); }
+});
+
+document.querySelectorAll(".chip").forEach(function(ch){
+  ch.addEventListener("click", function(){
+    document.querySelectorAll(".chip").forEach(function(c){c.setAttribute("aria-pressed","false")});
+    ch.setAttribute("aria-pressed","true");
+    activeCat = ch.getAttribute("data-cat");
+    renderProducts();
+  });
+});
+$("gradeSel").addEventListener("change", renderProducts);
+$("sortSel").addEventListener("change", renderProducts);
+$("heroSearchInput").addEventListener("input", renderProducts);
+$("heroSearch").addEventListener("submit", function(e){
+  e.preventDefault(); renderProducts();
+  document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+});
+$("openCart").addEventListener("click", openCart);
+$("closeCart").addEventListener("click", closeCart);
+$("scrim").addEventListener("click", closeCart);
+$("productModal").addEventListener("click", function(e){ if(e.target===this) closeModal(); });
+document.addEventListener("keydown", function(e){ if(e.key==="Escape"){ closeCart(); closeModal(); } });
+
+$("checkoutBtn").addEventListener("click", function(){
+  if(!cart.length) return;
+  var lines = ["أهلًا، عايز أطلب من سوق المدرس:"];
+  var total = 0;
+  cart.forEach(function(id,i){
+    var p = products.filter(function(x){return x.id===id})[0];
+    total += p.price;
+    lines.push((i+1)+". "+p.title+" — "+money(p.price));
+  });
+  lines.push("الإجمالي: "+money(total));
+  var name = $("buyerName").value.trim();
+  if(name) lines.push("الاسم: "+name);
+  lines.push("ابعتوا لي تفاصيل الدفع فودافون كاش أو إنستاباي من فضلكم.");
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(lines.join("\n")), "_blank");
+});
+
+/* seats */
+var seatsHtml = "";
+for(var i=1;i<=20;i++){
+  seatsHtml += '<button class="seat" data-seat="'+i+'" aria-pressed="false"><span class="sn">مقعد '+i+'</span><small>متاح · 0% نسبة</small></button>';
+}
+$("seats").innerHTML = seatsHtml;
+document.querySelectorAll(".seat").forEach(function(s){
+  s.addEventListener("click", function(){
+    document.querySelectorAll(".seat").forEach(function(x){x.setAttribute("aria-pressed","false")});
+    s.setAttribute("aria-pressed","true");
+    selectedSeat = s.getAttribute("data-seat");
+    $("jSeat").value = "مقعد مؤسس رقم " + selectedSeat + " (0% نسبة)";
+    toast("اخترت المقعد المؤسس رقم " + selectedSeat + " — كمّل نموذج الانضمام تحت");
+    document.getElementById("join").scrollIntoView({behavior:"smooth"});
+  });
+});
+
+/* calculator */
+var rate = 0;
+function calc(){
+  var price = +$("priceRange").value, sales = +$("salesRange").value;
+  $("priceVal").textContent = money(price);
+  $("salesVal").textContent = sales + " عملية";
+  var gross = price*sales, fee = Math.round(gross*rate/100), net = gross-fee;
+  $("calcGross").textContent = gross.toLocaleString("en-US");
+  $("calcFee").textContent = fee.toLocaleString("en-US");
+  $("calcNet").textContent = net.toLocaleString("en-US");
+  $("calcNote").textContent = rate===0
+    ? "انت في شريحة أول 20 مدرس: نسبتك 0% على طول، كل جنيه بيع بيوصلك كامل."
+    : "بنسبة "+rate+"% حصتك من كل عملية "+money(Math.round(price*(100-rate)/100))+"، والمنصة بتتولى التحصيل والتسليم وضمان المشتري.";
+}
+$("priceRange").addEventListener("input", calc);
+$("salesRange").addEventListener("input", calc);
+document.querySelectorAll(".tier").forEach(function(t){
+  t.addEventListener("click", function(){
+    document.querySelectorAll(".tier").forEach(function(x){x.setAttribute("aria-pressed","false")});
+    t.setAttribute("aria-pressed","true");
+    rate = +t.getAttribute("data-rate");
+    calc();
+  });
+});
+calc();
+
+/* join form */
+$("joinForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name=$("jName").value.trim(), phone=$("jPhone").value.trim(),
+      subject=$("jSubject").value, grade=$("jGrade").value,
+      title=$("jTitle").value.trim(), price=+$("jPrice").value,
+      desc=$("jDesc").value.trim();
+  var err = "";
+  if(!name) err = "اكتب اسمك كمدرس الأول.";
+  else if(phone.replace(/\D/g,"").length < 10) err = "اكتب رقم واتساب صحيح عشان نعرف نرد عليك.";
+  else if(!subject) err = "اختر المادة.";
+  else if(!grade) err = "اختر المرحلة أو الصف.";
+  else if(!title) err = "اكتب عنوان أول منتج عايز تعرضه.";
+  else if(!price || price < 10) err = "اكتب سعر مقترح للمنتج (10 جنيه على الأقل).";
+  else if(!$("jAgree").checked) err = "لازم تؤكد إن المنتج أصلي ومطابق للمنهج الحالي قبل ما نبعت الطلب.";
+  $("joinErr").textContent = err;
+  if(err) return;
+
+  var coverClass = subject==="علوم" ? "c-sci" : (subject.indexOf("قوالب")>-1 ? "c-tools" : (subject.indexOf("تلوين")>-1 ? "c-fun" : "c-math"));
+  var glyph = subject==="رياضيات" ? "÷" : (subject==="علوم" ? "⚗" : (subject.indexOf("قوالب")>-1 ? "▦" : "✎"));
+  $("previewBox").className = "";
+  $("previewBox").innerHTML =
+    '<article class="card"><div class="cover '+coverClass+'"><span class="cover-tag">'+esc(subject)+' · '+esc(grade)+'</span><span class="glyph" aria-hidden="true">'+glyph+'</span></div>'
+    + '<div class="card-body"><div class="seller">'+esc(name)+' <span class="badge">بائع مؤسس</span></div>'
+    + '<h3>'+esc(title)+'</h3><p class="desc">'+esc(desc || "وصف المنتج هيظهر هنا بعد ما تكتبه.")+'</p>'
+    + '<div class="meta"><span>قيد المراجعة</span><span>تسليم فوري واتساب</span></div>'
+    + '<div class="price-row"><div class="price">'+price+' <small>جنيه</small></div></div>'
+    + '</div></article>'
+    + '<p class="note">دي معاينة بس — المنتج بيتنشر فعليًا بعد مراجعة إدارة المنصة والتأكد من المنهج الحالي والمحتوى الأصلي.</p>';
+
+  joinMessage = ["طلب انضمام بائع مؤسس — سوق المدرس",
+    "الاسم: "+name,
+    "واتساب: "+phone,
+    "المادة: "+subject+" — "+grade,
+    "أول منتج: "+title,
+    "السعر المقترح: "+money(price),
+    desc ? "الوصف: "+desc : "",
+    selectedSeat ? "المقعد المؤسس المطلوب: رقم "+selectedSeat : "المقعد المؤسس: أي مقعد متاح",
+    "أؤكد إن المنتج من شغلي الأصلي ومطابق لمنهج السنة الحالية، وموافق على المراجعة قبل النشر."
+  ].filter(Boolean).join("\n");
+  $("joinWa").href = "https://wa.me/"+WA+"?text="+encodeURIComponent(joinMessage);
+  $("joinActions").hidden = false;
+  toast("المعاينة جاهزة ✓ ابعت طلبك واتساب للمراجعة");
+  $("previewBox").scrollIntoView({behavior:"smooth", block:"center"});
+});
+$("copyJoin").addEventListener("click", function(){
+  if(!joinMessage) return;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(joinMessage).then(function(){ toast("اتنسخ نص الطلب ✓"); });
+  } else { toast("انسخ النص من رسالة الواتساب الجاهزة"); }
+});
+
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
